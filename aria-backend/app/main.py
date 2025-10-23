@@ -1,0 +1,30 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.routes.conversations import router as conversations_router
+from app.routes.ai import router as ai_router
+from app.routes.webhooks import router as webhooks_router
+
+app = FastAPI(title="Aria AI Copilot API", version="1.0.0")
+
+# Disable CORS. Do not remove this for full-stack development.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all methods
+    allow_headers=["*"],  # Allows all headers
+)
+
+app.include_router(conversations_router)
+app.include_router(ai_router)
+app.include_router(webhooks_router)
+
+
+@app.get("/")
+async def root():
+    return {"message": "Aria AI Copilot API", "version": "1.0.0"}
+
+
+@app.get("/healthz")
+async def healthz():
+    return {"status": "ok"}
