@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.routes.conversations import router as conversations_router
 from app.routes.ai import router as ai_router
 from app.routes.webhooks import router as webhooks_router
+from app.routes.leads import router as leads_router
 
 app = FastAPI(title="Aria AI Copilot API", version="1.0.0")
 
@@ -18,6 +19,7 @@ app.add_middleware(
 app.include_router(conversations_router)
 app.include_router(ai_router)
 app.include_router(webhooks_router)
+app.include_router(leads_router)
 
 
 @app.get("/")

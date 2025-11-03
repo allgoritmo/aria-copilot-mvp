@@ -1,11 +1,12 @@
 from typing import Dict, List
 from datetime import datetime, timedelta
-from app.models import Conversation, Message, ConversationStatus, MessageType
+from app.models import Conversation, Message, ConversationStatus, MessageType, Lead, LeadTier, LeadStatus, LeadOrigin
 import random
 
 
 conversations_db: Dict[str, Conversation] = {}
 messages_db: Dict[str, List[Message]] = {}
+leads_db: Dict[str, Lead] = {}
 
 
 def init_mock_data():
@@ -160,6 +161,45 @@ def init_mock_data():
             timestamp=now - timedelta(days=1, hours=2, minutes=40)
         ),
     ]
+    
+    mock_leads_data = [
+        {"name": "Maria Silva", "email": "maria@example.com", "phone": "(11) 99999-9999", "company": "Tech Corp", "tier": LeadTier.GOLD, "score": 95, "status": LeadStatus.QUALIFIED, "origin": LeadOrigin.WIDGET, "conversation_count": 5},
+        {"name": "João Santos", "email": "joao@example.com", "phone": "(11) 88888-8888", "company": "Marketing LTDA", "tier": LeadTier.SILVER, "score": 75, "status": LeadStatus.CONTACTED, "origin": LeadOrigin.TYPEFORM, "conversation_count": 3},
+        {"name": "Ana Costa", "email": "ana@example.com", "phone": "(11) 77777-7777", "company": "Sales Inc", "tier": LeadTier.BRONZE, "score": 55, "status": LeadStatus.NEW, "origin": LeadOrigin.WHATSAPP, "conversation_count": 1},
+        {"name": "Pedro Oliveira", "email": "pedro@example.com", "phone": "(11) 66666-6666", "company": None, "tier": LeadTier.GOLD, "score": 92, "status": LeadStatus.CONVERTED, "origin": LeadOrigin.WIDGET, "conversation_count": 8},
+        {"name": "Carla Mendes", "email": "carla@example.com", "phone": "(11) 55555-5555", "company": "Design Studio", "tier": LeadTier.SILVER, "score": 78, "status": LeadStatus.QUALIFIED, "origin": LeadOrigin.TYPEFORM, "conversation_count": 4},
+        {"name": "Lucas Ferreira", "email": "lucas@example.com", "phone": "(11) 44444-4444", "company": "E-commerce SA", "tier": LeadTier.BRONZE, "score": 60, "status": LeadStatus.CONTACTED, "origin": LeadOrigin.WIDGET, "conversation_count": 2},
+        {"name": "Juliana Souza", "email": "juliana@example.com", "phone": "(11) 33333-3333", "company": None, "tier": LeadTier.LOW, "score": 35, "status": LeadStatus.NEW, "origin": LeadOrigin.MANUAL, "conversation_count": 0},
+        {"name": "Rafael Lima", "email": "rafael@example.com", "phone": "(11) 22222-2222", "company": "Consulting Group", "tier": LeadTier.GOLD, "score": 88, "status": LeadStatus.QUALIFIED, "origin": LeadOrigin.WIDGET, "conversation_count": 6},
+        {"name": "Fernanda Rocha", "email": "fernanda@example.com", "phone": "(11) 11111-1111", "company": "Fashion Brand", "tier": LeadTier.SILVER, "score": 72, "status": LeadStatus.CONVERTED, "origin": LeadOrigin.WHATSAPP, "conversation_count": 7},
+        {"name": "Marcos Alves", "email": "marcos@example.com", "phone": "(11) 99999-1111", "company": None, "tier": LeadTier.BRONZE, "score": 58, "status": LeadStatus.NEW, "origin": LeadOrigin.TYPEFORM, "conversation_count": 1},
+        {"name": "Patricia Costa", "email": "patricia@example.com", "phone": "(11) 88888-2222", "company": "Financial Services", "tier": LeadTier.GOLD, "score": 90, "status": LeadStatus.QUALIFIED, "origin": LeadOrigin.WIDGET, "conversation_count": 5},
+        {"name": "Roberto Silva", "email": "roberto@example.com", "phone": "(11) 77777-3333", "company": "Tech Startup", "tier": LeadTier.SILVER, "score": 70, "status": LeadStatus.CONTACTED, "origin": LeadOrigin.TYPEFORM, "conversation_count": 3},
+        {"name": "Amanda Santos", "email": "amanda@example.com", "phone": "(11) 66666-4444", "company": None, "tier": LeadTier.LOW, "score": 40, "status": LeadStatus.LOST, "origin": LeadOrigin.MANUAL, "conversation_count": 1},
+        {"name": "Felipe Martins", "email": "felipe@example.com", "phone": "(11) 55555-5555", "company": "Retail Chain", "tier": LeadTier.BRONZE, "score": 62, "status": LeadStatus.CONTACTED, "origin": LeadOrigin.WHATSAPP, "conversation_count": 2},
+        {"name": "Camila Pereira", "email": "camila@example.com", "phone": "(11) 44444-6666", "company": "Healthcare", "tier": LeadTier.SILVER, "score": 76, "status": LeadStatus.QUALIFIED, "origin": LeadOrigin.WIDGET, "conversation_count": 4},
+    ]
+    
+    for i, lead_data in enumerate(mock_leads_data, 1):
+        lead_id = str(i)
+        days_ago = i * 2
+        created_time = now - timedelta(days=days_ago)
+        
+        lead = Lead(
+            id=lead_id,
+            name=lead_data["name"],
+            email=lead_data["email"],
+            phone=lead_data["phone"],
+            company=lead_data.get("company"),
+            tier=lead_data["tier"],
+            score=lead_data["score"],
+            status=lead_data["status"],
+            origin=lead_data["origin"],
+            conversation_count=lead_data["conversation_count"],
+            created_at=created_time,
+            updated_at=created_time
+        )
+        leads_db[lead_id] = lead
 
 
 init_mock_data()
