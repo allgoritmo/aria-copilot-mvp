@@ -1,11 +1,24 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.middleware.base import BaseHTTPMiddleware
 from app.routes.conversations import router as conversations_router
 from app.routes.ai import router as ai_router
 from app.routes.webhooks import router as webhooks_router
 from app.routes.leads import router as leads_router
 
+
+class ProxyHeaderMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request, call_next):
+        forwarded_proto = request.headers.get("x-forwarded-proto")
+        if forwarded_proto:
+            request.scope["scheme"] = forwarded_proto
+        response = await call_next(request)
+        return response
+
+
 app = FastAPI(title="Aria AI Copilot API", version="1.0.0")
+
+app.add_middleware(ProxyHeaderMiddleware)
 
 # Disable CORS. Do not remove this for full-stack development.
 app.add_middleware(
